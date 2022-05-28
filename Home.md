@@ -7,15 +7,14 @@ Dies ist eine Projektausarbeitung zum Bauen einer Sprachgesteuerten, automatisch
 Dieses Dokument enthält in jeder Form Dokumentation & Reflexion
 Sie ist in verschiedenen Versionen erhältlich:
 
-- [Online](https://github.com/Horkrux8/P5)
-Dies ist die empfohlene Variante, der Code ist dort zugänglich, dieses Dokument ist auf der Seite direkt sichtbar, hat ein Inhaltsverzeichnis und die Links funktionieren. (Eine Mathematische Funktion wird dort evtl. nicht korrekt dargestellt.)
+- [Online](https://github.com/Horkrux8/P5/wiki)
+Dies ist die empfohlene Variante, der Code ist dort zugänglich, dieses Dokument ist auf der Seite direkt sichtbar, hat ein Inhaltsverzeichnis und die Links funktionieren.
 
-Von den folgenden Versionen rate ich ab aufgrund vielen mangelnden Funktionen:
+Von den folgenden Versionen rate ich ab, aufgrund vielen mangelnden Funktionen:
 
 1. Papier
 - Keine Links
 - Kein Inhaltsverzeichnis
-- Fehlerhafte Codeblöcke
 - Fehlerhafte Formatierung
 Diese Version wird als Abgabe in einer Mappe vorliegen.
 
@@ -25,31 +24,18 @@ Diese Version wird als Abgabe in einer Mappe vorliegen.
 Diese Datei liegt im abgegeben Zip-Archiv/READMEs vor.
 
 3. README.docx
-- Benötigt Software
 - Fehlerhafte Formatierung
 - Kein Inhaltsverzeichnis
 - Fehlerhafte Codeblöcke
 Diese Datei liegt im abgegebenen Zip-Archiv/READMEs vor.
 
-4. README.pdf
-- Keine Links
-- Fehlerhafte Codeblöcke
-- Fehlerhafte Formatierung
-Diese Datei liegt im abgegebenen Zip-Archiv/READMEs vor.
-
-
-Die Dokumentation / Reflexion ist aufgeteilt in fünf Kategorien, welche zuerst alle Dokumentiert werden (Status zur Abgabe) und später reflektiert werden (Verlauf der Bearbeitung).
+Die Dokumentation / Reflexion ist aufgeteilt in mehrere Kategorien, welche zuerst alle Dokumentiert werden (Status zur Abgabe) und später reflektiert werden (Verlauf der Bearbeitung).
 
 ## Dokumentation der Arbeitspakete
-
-### Material Beschaffung
-
-### Öffnungsmechanismus
-
 ### Software / Hardware
 
 Die technische Umsetzung der Tür erfolgt mit zwei Geräten, einem Host (Laptop) und einem Client (Mikrocontroller / esp8266).
-Der Host startet das Programm und dies nimmt auf was gesagt wird, wenn es das gesuchte Wort erkennt, wird der Client über das USB Kable benachrichtigt.
+Der Host startet das Programm, welches aufnimmt was gesagt wird, und wenn es das gesuchte Wort erkennt, wird der Client über das USB Kable benachrichtigt.
 Der Client durchsucht dann die empfangene Nachricht nach der Servo Konfiguration und stellt den Servo ein.
 
 #### Vorwort - Codeblöcke
@@ -58,7 +44,7 @@ Der Client durchsucht dann die empfangene Nachricht nach der Servo Konfiguration
 
 ---
 
-- Im folgenden Text wird des Öfteren `in-Zeilen-Code` referiert (Dieser ist in den Blöcken wiederzufinden).
+- Im folgenden Text wird des öfteren `in-Zeilen-Code` referiert (Dieser ist in den Blöcken wiederzufinden).
 
 - ##### Funktionen: `Funktions-Namen()` in Überschriften
 
@@ -71,9 +57,9 @@ print("Ein Code Beispiel") # Mit Kommentar
 ```
 - Und einer detaillierteren Benennung des Ablaufs darunter:
 
-Die erste Zeile beschreibt die Position, dies hat meist ein `#` oder `//` davor, dies Kennzeichnet Kommentare.
+Die erste Zeile beschreibt die Position im Programm, dies hat meist ein `#` oder `//` davor, und Kennzeichnet Kommentare.
 
-#### Genaueres - [talking.py](../blob/main/talking.py)
+#### Genaueres - [talking.py](https://github.com/Horkrux8/P5/blob/main/talking.py)
 
 Dies ist das Host Programm, welches für Spracherkennung, Tonausgabe und Kommunikation mit dem Client verantwortlich ist.
 
@@ -111,7 +97,7 @@ Im code:
 oder auch:
 `ser.xyz()`
 
-Anfangs konfiguriert das Programm die Schnittstelle mit den Werten aus [config.py](../blob/main/config.py).
+Anfangs konfiguriert das Programm die Schnittstelle mit den Werten aus [config.py](https://github.com/Horkrux8/P5/blob/main/config.py).
 
 ```python
 # von talking.py
@@ -120,7 +106,7 @@ ser = serial.Serial(port, baud, timeout=1)
 ser.flush()
 ```
 
-Die Sende Funktion schickt einfach den gegeben Wert `Send_string` mit einem Token zum Identifizieren auf die geteilte Serielle Schnittstelle.
+Die Sende Funktion schickt den gegeben Wert `Send_string` mit einem Token zum Identifizieren auf die geteilte Serielle Schnittstelle.
 
 ```python 
 # von talking.py: send(Send_string)
@@ -129,7 +115,7 @@ ser.write((c.HostKey+str(Send_string)).encode())
 ```
 
 Die Empfangen Funktion stoppt das Programm so lange bis es auf der Schnittstelle den gegebenen Wert: `Search_string` in den allen empfangenen Nachrichten: `data` findet.
-(`Search_string` ist in späterer Anwendung immer der Identifizier Token des Clients)
+(`Search_string` ist in späterer Anwendung immer der Identifizierungs-Token des Clients)
 ```python
 # von talking.py: receive(Search_string)
 while True:
@@ -154,7 +140,7 @@ Hier nutze ich die Library: "os" (Im code: `c.os.xyz()`)
 Sie wird zur Systemunterscheidung von Windows & Linux, und zum Ausführen von Befehlen genutzt.
 
 
-Hier durchsucht das Programm eine vordefinierte Liste an Tonaufnahmen in ./audio (Definiert in [config.py](../blob/main/config.py)) nach dem `play_string`.
+Hier durchsucht das Programm eine vordefinierte Liste an Tonaufnahmen in [./audio](https://github.com/Horkrux8/P5/tree/main/audio) (Definiert in [config.py](https://github.com/Horkrux8/P5/blob/main/config.py)) nach dem `play_string`.
 Sollte es ein Eintrag geben, wird diese Tonaufnahme abgespielt.
 ```python
 # von talking.py: play(play_string)
@@ -214,7 +200,7 @@ if recstring.lower() == c.magic.lower():
     break
 ```
 Wenn dies der Fall ist, nutzen die vorher erwähnte `send(Send_string)` Funktion, welche darauf den Identifizier Token mit 180 an den Client schicken wird.
-Wie der Client die Nachricht versteht, wird im nächsten Kapitel ([opendoor.ino](../blob/main/opendoor.ino)) erläutert.
+Wie der Client die Nachricht versteht, wird im nächsten Kapitel ([opendoor.ino](https://github.com/Horkrux8/P5/blob/main/opendoor.ino)) erläutert.
 
 Zuletzt wird noch alles an die Konsole weitergegeben was auf der Seriellen Schnittstelle ankommt. Sollte der Client Identifizier Token dabei sein, wird das Programm beendet. (Siehe Funktion [receive()](#funktionen-send-receive))
 ```python
@@ -224,12 +210,12 @@ ser.close()
 ```
 
 <h4 id="genaueres-opendoor.ino">
-Genaueres - <a href="../blob/main/opendoor.ino">opendoor.ino</a>
+Genaueres - <a href="https://github.com/Horkrux8/P5/blob/main/opendoor.ino">opendoor.ino</a>
 </h4>
 
 Dies ist das Client Programm, welches für die Steuerung des Servos und Kommunikation mit dem Host zuständig ist.
 
-Hier nutzen wir `Servo.h`, eine Library (Im code: `Servo.xyz` oder auch `door.xyz()`)
+Hier nutzen wir [Servo.h](https://github.com/arduino-libraries/Servo), eine Library (Im code: `Servo.xyz` oder auch `door.xyz()`).
 
 Am Anfang werden Setup Werte konfiguriert:
 ```cpp
@@ -295,6 +281,7 @@ if (overflowDegree != 0){
             }
 ```
 Nun ist die Ziel Position von der Start Position erreichbar und es kann gedreht werden, dies passiert in der folgenden Schleife:
+<a id="schleife"></a>
 ```cpp
 // von opendoor.ino: loop() if (Serial.available() > 0) -> if (incomingString.indexOf(HostKey) == 0)
 // Slow down rotation by rotating +changeDegree° every changeDelay ms
@@ -317,21 +304,15 @@ Serial.printf("CLIENT: done (at: %d) \n", door.read());
 Serial.println(ClientKey);
 // Everything beyond ClientKey wont be read by Host
 ```
-
-### Qualitätsprüfung
-
 ## Reflexion der Arbeitspakete
-
-### Materialbeschaffung
-
 ### Öffnungsmechanismus
 
-Die Planung des Öffnungsmechanismus für unser P5 Projekt hat mit einer Recherchephase begonnen. Ich hatte mir Öffnungsmechanismen für Türen angeschaut, in einem Dokument gesammelt und mit eignenden Ideen vervollständigt. 
+Die Planung des Öffnungsmechanismus für unser P5 Projekt hat mit einer Recherchephase begonnen. Ich habe mir Öffnungsmechanismen für Türen angeschaut, in einem Dokument gesammelt und mit eignenden Ideen vervollständigt. 
 Anschließend habe ich die Mechanismen auf Funktionalität und Umsetzbarkeit in unserem Modell geprüft. Im Wesentlichen haben sich 2 infrage kommende Öffnungsmechanismen gebildet.
 
 #### Ein-Schienen Mechanismus
 
-Bei dieser Konstruktion wird der Servomotor wird oberhalb der Tür befestigt, und bewegt nach unten gehend einen Metallrotor um etwa 90 grad. Der Rotor ist durch eine Metallschiene oben an der Tür befestigt. 
+Bei dieser Konstruktion wird der Servomotor oberhalb der Tür befestigt, und bewegt nach unten gehend einen Metallrotor um etwa 90 grad. Der Rotor ist durch eine Metallschiene oben an der Tür befestigt. 
 
 ![](https://github.com/Horkrux8/P5/blob/main/images/Ein-Schienen_Mechanismus.png)
 
@@ -352,7 +333,7 @@ Die Umsetzung ließ sich in einfachere Unterprobleme gruppieren:
 - Sprachausgabe
 - Tür Öffnung
 
-Da ein Mikrocontroller zur Ansteuerung des Motors sowieso benötigt wurde (mehr in [Tür Öffnung](#tür-öffnung))
+Da ein Mikrocontroller zur Ansteuerung des Motors sowieso benötigt wurde (mehr in [Tür Öffnung](#tuer-oeffnung))
 stand fest das ich ein separates Gerät zur Sprach- Erkennung/Ausgabe nutze.
 Schlussendlich brauchte ich ein Programm zur Kommunikation zwischen Computer<->Mikrocontroller.
 
@@ -376,7 +357,7 @@ Auch in [gTTS](https://pypi.org/project/gTTs/) schicken wir einen Text an Google
 
 Allerdings nutzen wir nur vorgefertigte Audiodateien.
 
-#### Tür Öffnung 
+<h4 id="tuer-oeffnung">Tür Öffnung</h4>
 
 Zur Öffnung der Tür benötigten wir einen Motor, es gab mehrere Arten welche zur Auswahl standen:
 - Plain-Elektromotor
@@ -392,7 +373,7 @@ Ursprünglich war die Drehung des Servo-Motors sehr abrupt.
 
 ![](https://github.com/Horkrux8/P5/blob/main/video/servo_fast.gif)
 
-Dies war zu schnell für unsere Anwendung, glücklicherweise ließ sich dies mit einer [Schleife](#genaueres-opendoor.ino) lösen.
+Dies war zu schnell für unsere Anwendung, glücklicherweise ließ sich dies mit einer [Schleife](#schleife) lösen.
 
 Wir zweifelten an der Kraft des Servos, dieser hatte eine Kraft von $2,5kg/cm$
 Dieser funktionierte mäßig während eines Testlaufs in der Werkstatt:
@@ -500,9 +481,9 @@ In der Abbildung ist die verpackte Tür mit sichtbaren Holzplanken als Beinen da
 
 ![](https://github.com/Horkrux8/P5/blob/main/images/Tag4Final.JPG)
 
-#### Gemälde
+<h4 id="gemaelde">Gemälde</h4>
 
-Der letzte Schritt zur Vervollständigung der Tür, war die Fertigstellung des Gemäldes der "Fetten Dame", dies ist die Leistung einer unserer [externen Helfer]().
+Der letzte Schritt zur Vervollständigung der Tür, war die Fertigstellung des Gemäldes der "Fetten Dame", dies ist die Leistung einer unserer [externen Helfer](#externe-hilfe).
 
 ![](https://github.com/Horkrux8/P5/blob/main/video/t%C3%BCr_testlauf1.gif)
 
@@ -516,7 +497,7 @@ Als Veranstaltungstechniker am TBZ brachte er mehr handwerkliches Wissen in Form
 
 #### Catharina
 
-Nach Kunst-LK in der Schule und eigenem Interesse am Malen erklärte Sie sich freundlicherweise dazu unsere [Zeichnung](#zeichnung) in ein [Gemälde](#gemälde) zu verwandeln.
+Nach Kunst-LK in der Schule und eigenem Interesse am Malen erklärte Sie sich freundlicherweise dazu unsere [Zeichnung](#zeichnung) in ein [Gemälde](#gemaelde) zu verwandeln.
 
 #### Hr. Scheichel
 

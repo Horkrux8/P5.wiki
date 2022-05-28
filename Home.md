@@ -280,6 +280,10 @@ Da nicht jede Ziel Position in jeder Schrittgröße von jeder Start Position err
 overflowDegree =(DerzeitigePos-ZielPos) \bmod Schrittgröße \\
 (30-80)\bmod 4 = 2
 ```
+![](https://raw.githubusercontent.com/Horkrux8/P5/main/images/equation_dark.png#dark-mode-only)
+![](https://raw.githubusercontent.com/Horkrux8/P5/main/images/equation_light.png#light-mode-only)
+
+
 Bei dem Versuch sich von 30° nach 80° mit einer Schrittgröße von 4 zu rotieren, würde darin Enden, dass der Motor sich auf eine falsche oder sogar nicht vorhandene Position dreht (-2°), was Probleme verursacht.
 
 Also passt das Programm die derzeitige Position so an, dass diese Restlos mit der Schrittgröße Teilbar ist.

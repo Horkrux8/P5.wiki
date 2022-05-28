@@ -277,8 +277,14 @@ Außerdem wird festgelegt in welchen Schritten, in welchen Zeitabständen und in
 
 Da nicht jede Ziel Position in jeder Schrittgröße von jeder Start Position erreichbar ist, wird hier der Rest der Division von der Differenz von Start-Ziel Positionen durch die Schrittgröße genommen und zu der derzeitigen Position zugerechnet.
 
-![](https://raw.githubusercontent.com/Horkrux8/P5/main/images/equation_dark.png#gh-dark-mode-only)
-![](https://raw.githubusercontent.com/Horkrux8/P5/main/images/equation_light.png#gh-light-mode-only)
+![](#gh-dark-mode-only)
+![](#gh-light-mode-only)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Horkrux8/P5/main/images/equation_dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Horkrux8/P5/main/images/equation_light.png">
+  <img alt="Equation." src="https://raw.githubusercontent.com/Horkrux8/P5/main/images/equation_light.png">
+</picture>
 
 
 Bei dem Versuch sich von 30° nach 80° mit einer Schrittgröße von 4 zu rotieren, würde darin Enden, dass der Motor sich auf eine falsche oder sogar nicht vorhandene Position dreht (-2°), was Probleme verursacht.

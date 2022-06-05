@@ -5,12 +5,12 @@ Dies ist eine Projektausarbeitung zum Bauen einer Sprachgesteuerten, automatisch
 ## Vorwort
 
 Dieses Dokument enthält in jeder Form Dokumentation & Reflexion
-Sie ist in verschiedenen Versionen erhältlich:
+Es ist in verschiedenen Versionen erhältlich:
 
 - [Online](https://github.com/Horkrux8/P5/wiki)
 Dies ist die empfohlene Variante, der Code ist dort zugänglich, dieses Dokument ist auf der Seite direkt sichtbar, hat ein Inhaltsverzeichnis und die Links funktionieren.
 
-Von den folgenden Versionen rate ich ab, aufgrund vielen mangelnden Funktionen:
+Von den folgenden Versionen wird abgeraten, aufgrund vielen mangelnden Funktionen:
 
 1. Papier
 - Keine Links
@@ -67,7 +67,7 @@ Dies ist das Host Programm, welches für Spracherkennung, Tonausgabe und Kommuni
 
 Diese Funktion ist für Tonaufnahmen und Spracherkennung zuständig.
 
-Hier nutze ich die Library: "SpeechRecognition" (Im code: `recognizer.xyz()` & `microphone.xyz()`)
+Hier wird die Library: "[SpeechRecognition](https://pypi.org/project/SpeechRecognition/)" genutzt. (Im code: `recognizer.xyz()` & `microphone.xyz()`)
 ```python
 # von talking.py: record()
 with microphone as source: recognizer.adjust_for_ambient_noise(source) # Take ambient noise into account
@@ -91,7 +91,7 @@ Funktionen: <code>send(Send_string)</code> & <code>receive(Search_string)</code>
 
 Diese Funktion ist der Sende Teil der Seriellen Kommunikation (**U**niversal-***S**erial*-**B**us)
 
-Hier nutze ich die Library: "pyserial" 
+Hier wird die Library: "[pyserial](https://pypi.org/project/pyserial/)" genutzt.
 Im code:
 `serial.Serial(port, Geschwindigkeit, timeout).xyz()`
 oder auch:
@@ -114,7 +114,7 @@ ser.write((c.HostKey+str(Send_string)).encode())
     print("HOST Send: %s %s" % c.HostKey, Send_string)
 ```
 
-Die Empfangen Funktion stoppt das Programm so lange bis es auf der Schnittstelle den gegebenen Wert: `Search_string` in den allen empfangenen Nachrichten: `data` findet.
+Die Empfangen Funktion pausiert das Programm so lange bis es auf der Schnittstelle den gegebenen Wert: `Search_string` in allen empfangenen Nachrichten: `data` findet.
 (`Search_string` ist in späterer Anwendung immer der Identifizierungs-Token des Clients)
 ```python
 # von talking.py: receive(Search_string)
@@ -136,7 +136,7 @@ Die Funktion gibt auch die Empfangenen Daten weiter<sup>1</sup>, sollten diese d
 
 Diese Funktion ist für das Abspielen von vorhandenen oder Computer generierten Tonaufnahmen verantwortlich.
 
-Hier nutze ich die Library: "os" (Im code: `c.os.xyz()`)
+Hier wird die Library: "[os](https://docs.python.org/3/library/os.html)" genutzt. (Im code: `c.os.xyz()`)
 Sie wird zur Systemunterscheidung von Windows & Linux, und zum Ausführen von Befehlen genutzt.
 
 
@@ -156,7 +156,7 @@ Im code:
 `gTTS("xyz", "de").xyz()`
 oder:
 `tts.xyz()`.
-Hier schicken wir an Google, was wir gerne gesagt haben wollen (`play_string`), und Google schickt eine Computer-generierte Tonaufnahme zurück, diese wird dann gespeichert, abgespielt und gelöscht.
+Hier schickt das Programm den Satz an Google, was gesagt werden soll (`play_string`), und Google schickt eine Computer-generierte Tonaufnahme zurück, diese wird dann gespeichert, abgespielt und gelöscht.
 ```python
 # von talking.py: play(play_string)
 else:
@@ -186,12 +186,12 @@ while True: # Keep running even on false reply
     elif runmode == 3:
         configureServo()
 ```
-Hier gibt wird der Verlauf entschieden:
+Hier wird der Programmverlauf entschieden, abhängig von manueller Konfiguration:
 1. Normal, Aufnehmen -> Servo verstellen.
 2. Spracherkennung Fail safe, Servo verstellen.
 3. Konfiguration, Servo je nach Nutzer Eingabe verstellen.
 
-Nun wird entschieden, ob das Wort in `recstring` den unser Gewünschtes Wort in `c.magic` ist.
+Nun wird entschieden, ob das Wort in `recstring` denn das gewünschte Wort in `c.magic` ist.
 ```python
 # von talking.py: main(), while True
 if recstring.lower() == c.magic.lower():
@@ -199,10 +199,10 @@ if recstring.lower() == c.magic.lower():
     send("180") # actually 90 for the big Servo
     break
 ```
-Wenn dies der Fall ist, nutzen die vorher erwähnte `send(Send_string)` Funktion, welche darauf den Identifizier Token mit 180 an den Client schicken wird.
+Wenn dies der Fall ist, wird die vorher erwähnte `send(Send_string)` Funktion genutzt, welche darauf den Identifizierungs-Token mit 180 am Ende an den Client schickt.
 Wie der Client die Nachricht versteht, wird im nächsten Kapitel ([opendoor.ino](https://github.com/Horkrux8/P5/blob/main/opendoor.ino)) erläutert.
 
-Zuletzt wird noch alles an die Konsole weitergegeben was auf der Seriellen Schnittstelle ankommt. Sollte der Client Identifizier Token dabei sein, wird das Programm beendet. (Siehe Funktion [receive()](#funktionen-send-receive))
+Zuletzt wird noch alles an die Konsole weitergegeben was auf der Seriellen Schnittstelle ankommt. Sollte der Client Identifizierungs-Token dabei sein, wird das Programm beendet. (Siehe Funktion [receive()](#funktionen-send-receive))
 ```python
 # von talking.py: main(), while True
 receive(c.ClientKey) # Read esp serial debug
@@ -215,7 +215,7 @@ Genaueres - <a href="https://github.com/Horkrux8/P5/blob/main/opendoor.ino">open
 
 Dies ist das Client Programm, welches für die Steuerung des Servos und Kommunikation mit dem Host zuständig ist.
 
-Hier nutzen wir [Servo.h](https://github.com/arduino-libraries/Servo), eine Library (Im code: `Servo.xyz` oder auch `door.xyz()`).
+Hier wird [Servo.h](https://github.com/arduino-libraries/Servo) genutzt, eine Library von Arduino (Im code: `Servo.xyz` oder auch `door.xyz()`).
 
 Am Anfang werden Setup Werte konfiguriert:
 ```cpp
@@ -228,7 +228,7 @@ Am Anfang werden Setup Werte konfiguriert:
 - Der `PIN` ist der **P**ulse-**w**idth-**m**odulation Pin, er transferiert Daten zwischen dem Client und dem Servomotor.
 - Die `baudrate` ist die Kommunikationsgeschwindigkeit der Seriellen Schnittstelle, diese muss für Host & Client identisch sein.
 
-In der `setup()` Funktion aktivieren wir alle nötigen Libraries, die Serielle Schnittstelle und setzen den Servo auf seine Startposition.
+In der `setup()` Funktion wird die Library initialisiert, die Serielle Schnittstelle und der Servo konfiguriert.
 ```cpp
 // von opendoor.ino: setup()
 door.attach(PIN); // This is pin D3
@@ -258,7 +258,7 @@ if (incomingString.indexOf(HostKey) == 0){
             int overflowDegree = (currDegree - targetDegree) % changeDegree;
             changeDegree = (currDegree > targetDegree) ? changeDegree*-1 : changeDegree*1; // Negate direction
 ```
-Sollte die Nachricht den Host Identifizier Token enthalten wird dieser abgeschnitten und der Rest in `targetDegree` gespeichert (Servo Zielposition).
+Sollte die Nachricht den Host Identifizierungs-Token enthalten wird dieser abgeschnitten und der Rest in `targetDegree` gespeichert (Servo Zielposition).
 Außerdem wird festgelegt in welchen Schritten, in welchen Zeitabständen und in welche Richtung sich der Servo dreht, wobei letzteres automatisch passiert.
 
 Da nicht jede Ziel Position in jeder Schrittgröße von jeder Start Position erreichbar ist, wird hier der Rest der Division von der Differenz von Start-Ziel Positionen durch die Schrittgröße genommen und zu der derzeitigen Position zugerechnet.
@@ -269,7 +269,7 @@ Da nicht jede Ziel Position in jeder Schrittgröße von jeder Start Position err
   <img alt="Equation." src="https://raw.githubusercontent.com/Horkrux8/P5/main/images/equation_light.png">
 </picture>
 
-Bei dem Versuch sich von 30° nach 80° mit einer Schrittgröße von 4 zu rotieren, würde darin Enden, dass der Motor sich auf eine falsche oder sogar nicht vorhandene Position dreht (-2°), was Probleme verursacht.
+Der Versuch sich von 30° nach 80° mit einer Schrittgröße von 4 zu rotieren, würde darin Enden, dass der Motor sich auf eine falsche oder sogar nicht vorhandene Position dreht (2° oder -2°), was Probleme verursacht.
 
 Also passt das Programm die derzeitige Position so an, dass diese Restlos mit der Schrittgröße Teilbar ist.
 ```cpp
@@ -291,10 +291,10 @@ for (currDegree; currDegree!=targetDegree; currDegree += changeDegree) {
     delay(changeDelay);
     }
 ```
-Die Schleife läuft so lange die derzeitige- von der Ziel- Position abweicht,
+Die Schleife läuft so lange wie die derzeitige- von der Ziel- Position abweicht,
 bei jedem Durchlauf wird der Wert der derzeitigen Position (`currDegree`) um die Schrittgröße (`changeDegree`) inkrementiert und der Servomotor zu dem gesteigerten Wert gedreht.
 
-![](https://github.com/Horkrux8/P5/blob/main/video/demo_loop.gif)
+![](https://raw.githubusercontent.com/Horkrux8/P5/main/video/demo_loop.gif)
 
 Bei der Beendung des Programms wird sichergestellt das der Servo auch wirklich an der gewünschten Position ist und es wird eine Nachricht an den Host geschickt, dass dieser aufhören soll, Debug Nachrichten auf die Konsole ausgeben soll und sich selbst beendet.
 ```cpp
@@ -305,16 +305,37 @@ Serial.println(ClientKey);
 // Everything beyond ClientKey wont be read by Host
 ```
 ## Reflexion der Arbeitspakete
+
+### Organisation
+
+#### Zeitmanagement
+
+Das Zeitmanagement im Verlaufe des Projekts funktionierte gut. 
+Die Gruppe hat in den Projektmanagement Tagen ihre Projektidee ausarbeiten und zeitlich strukturieren können. Es wurden beide Konsultationssitzungen wahrgenommen, wo der Fortschritt präsentiert und das zukünftige Verfahren abgesprochen wurde.  
+
+So war die Tür schon zur zweiten Konsultationssitzung fertig, allerdings mit einem schwachen Motor. Dort wurden die Probleme und mögliche Lösungen besprochen und in den folgenden Wochen die Aufrüstung als Problemlösung gesetzt. 
+So wurde der fertigen Stand bereits gegen Ende April erreicht. Mit der Dokumentation wurde auch schnell begonnen sodass bereits Anfang Juni alle Teile des Projekts grundsätzlich fertig waren.  
+
+Dies lief stressfrei ab und es wurden Termine gefunden, die für alle passten. So wurde verhindert dass die Gruppenmitglieder sich untereinander behindern, was eine entspannte und souveräne Arbeitsatmosphäre schuf. 
+
+#### Materialbeschaffung
+
+Eine Liste der benötigten Materialien stellte sich zusammen, nachdem die Umsetzung des Mechanismus und der Hardware fertig geplant war. Diese war grob, da die Gruppe keine Erfahrung hatte, was für einen solchen Bau benötigt wurde.  
+
+Dank der Hobbywerkstatt “[Hackerspace Bremen](https://www.hackerspace-bremen.de)” waren viele Werkzeuge und Materialien bereits vorhanden. Genutztes Werkzeug waren zum Beispiel eine Heißklebepistole, Schleifmaschine oder auch Kabelbinder. 
+
+Die einzigen Materialeinkäufe die im Verlaufe des Projekts waren die Scharniere und ein größerer Servomotor. 
+
 ### Öffnungsmechanismus
 
-Die Planung des Öffnungsmechanismus für unser P5 Projekt hat mit einer Recherchephase begonnen. Ich habe mir Öffnungsmechanismen für Türen angeschaut, in einem Dokument gesammelt und mit eignenden Ideen vervollständigt. 
-Anschließend habe ich die Mechanismen auf Funktionalität und Umsetzbarkeit in unserem Modell geprüft. Im Wesentlichen haben sich 2 infrage kommende Öffnungsmechanismen gebildet.
+Die Planung des Öffnungsmechanismus hat mit einer Recherchephase begonnen. Es wurden verschiedene Öffnungsmechanismen für Türen in einem Dokument gesammelt und mit Ideen zur Umsetzung vervollständigt.
+Anschließend wurden die Mechanismen auf Funktionalität und Kompatibilität in unserem Modell geprüft. Im Wesentlichen haben sich 2 infrage kommende Öffnungsmechanismen gebildet.
 
 #### Ein-Schienen Mechanismus
 
 Bei dieser Konstruktion wird der Servomotor oberhalb der Tür befestigt, und bewegt nach unten gehend einen Metallrotor um etwa 90 grad. Der Rotor ist durch eine Metallschiene oben an der Tür befestigt. 
 
-![](https://github.com/Horkrux8/P5/blob/main/images/Ein-Schienen_Mechanismus.png)
+![](https://raw.githubusercontent.com/Horkrux8/P5/main/images/Ein-Schienen_Mechanismus.png)
 
 Dies hat den Vorteil das es im Vergleich zum [Zwei-Schienen Mechanismus](#zwei-schienen-mechanismus) simple zum Konstruieren ist. 
 
@@ -322,9 +343,9 @@ Dies hat den Vorteil das es im Vergleich zum [Zwei-Schienen Mechanismus](#zwei-s
 
 Der Zwei-Schienen Mechanismus übersetzt eine Drehung von 180 grad in eine Öffnung von 90 grad.
 
-![](https://github.com/Horkrux8/P5/blob/main/images/Zwei-Schienen_Mechanismus.jpg)
+![](https://raw.githubusercontent.com/Horkrux8/P5/main/images/Zwei-Schienen_Mechanismus.jpg)
 
-Dies bringt den Vorteil dass der Motor mit Doppelter Kraft agieren kann, ist aber wesentlich komplexer.
+Dies bringt den Vorteil dass der Motor mit Doppelter Kraft agieren kann, ist aber wesentlich komplexer im Bau.
 
 ### Software / Hardware
 
@@ -333,33 +354,36 @@ Die Umsetzung ließ sich in einfachere Unterprobleme gruppieren:
 - Sprachausgabe
 - Tür Öffnung
 
-Da ein Mikrocontroller zur Ansteuerung des Motors sowieso benötigt wurde (mehr in [Tür Öffnung](#tuer-oeffnung))
-stand fest das ich ein separates Gerät zur Sprach- Erkennung/Ausgabe nutze.
-Schlussendlich brauchte ich ein Programm zur Kommunikation zwischen Computer<->Mikrocontroller.
+Da ein Mikrocontroller zur Ansteuerung des Motors sowieso nötig war,  (mehr in [Tür Öffnung](#tuer-oeffnung))
+stand fest das ein separates Gerät zur Sprach- Erkennung/Ausgabe genutzt wird.
+Schlussendlich wurde ein Programm zur Kommunikation zwischen Computer und Mikrocontroller benötigt.
 
-Das Vorwissen für eine solche Kommunikationsbrücke hatte ich bereits seit einer Wetterstation-Klausurleistung.
-Schlussendlich brauchte ich ein Programm zur Kommunikation zwischen Computer<->Mikrocontroller um den Motor anzusteuern.
+```mermaid
+flowchart LR
+    servo(Servomotor)
+    Computer<-->|USB|Mikrocontroller-->servo
+```
 
 Das Vorwissen für eine solche Kommunikationsbrücke hatte ich bereits seit einer Wetterstation-Klausurleistung.
 
 #### Spracherkennung
 
-Anfangs hatte ich mir eine Software zur Spracherkennung rausgesucht, diese war aber eher als Home-Automation gedacht, also ein Programm zu Ausführung von simplen Befehlen bei Erkennung eines Wortes. Es wurde schnell klar, dass der Begriff "Software" nicht beschreibt was ich suchte.
+Anfangs wurde eine Software zur Spracherkennung rausgesucht, diese war aber eher als Home-Automation gedacht, also ein Programm zu Ausführung von simplen Befehlen bei Erkennung eines Wortes. Es wurde schnell klar, dass der Begriff "Software" nicht die Anforderungen beschreibt.
 
-Kurz danach fand ich die Code-Library [SpeechRecognition](https://pypi.org/project/SpeechRecognition/), diese integrierte ich dann in das Programm der Kommunikationsbrücke.
+Darauf wurde die Code-Library "[SpeechRecognition](https://pypi.org/project/SpeechRecognition/)" gefunden, diese wurde in das Programm der Kommunikationsbrücke integriert.
 
 #### Sprachausgabe
 
 Die Sprachausgabe war eine Idee, welche im Verlauf des Projekts aufkam, die Tür sollte nicht nur bei dem Passwort aufgehen, sondern auch selber Kommentare machen können.
 
-Nach der Erfahrung in [Spracherkennung](#spracherkennung) suchte ich nach einer ähnliche Library die ich schnell fand.
-Auch in [gTTS](https://pypi.org/project/gTTs/) schicken wir einen Text an Google und kriegen eine Audiodatei zurück.
+Nach der Erfahrung die in [Spracherkennung](#spracherkennung) gemacht wurde, hat die Gruppe direkt nach einer Library geschaut.
+Auch in [gTTS](https://pypi.org/project/gTTs/) wird ein Text an Google geschickt und es kommt eine Audiodatei zurück.
 
-Allerdings nutzen wir nur vorgefertigte Audiodateien.
+Allerdings werden nur vorgefertigte Audiodateien genutzt.
 
 <h4 id="tuer-oeffnung">Tür Öffnung</h4>
 
-Zur Öffnung der Tür benötigten wir einen Motor, es gab mehrere Arten welche zur Auswahl standen:
+Zur Öffnung der Tür wird ein Motor benötigt, es gab mehrere Arten welche zur Auswahl standen:
 - Plain-Elektromotor
 - Stepper-Motor
 - Servo-Motor
@@ -371,66 +395,64 @@ Ein Stepper-Motor dreht sich in Schrittgrößen, also z.B. 200 Zähne (Am Zahnra
 Ein Servo erschien sehr schnell als nützlichste Art aufgrund der absolut-Grad-basierten Drehung und der hohen Zugkraft.
 Ursprünglich war die Drehung des Servo-Motors sehr abrupt.
 
-![](https://github.com/Horkrux8/P5/blob/main/video/servo_fast.gif)
+![](https://raw.githubusercontent.com/Horkrux8/P5/main/video/servo_fast.gif)
 
-Dies war zu schnell für unsere Anwendung, glücklicherweise ließ sich dies mit einer [Schleife](#schleife) lösen.
+Dies war zu schnell für die Öffnung der Tür, glücklicherweise ließ sich dies mit einer [Schleife](#schleife) lösen.
 
-Wir zweifelten an der Kraft des Servos, dieser hatte eine Kraft von $2,5kg/cm$
-Dieser funktionierte mäßig während eines Testlaufs in der Werkstatt:
+Es wurde vermutet dass die Stärke des Servos nicht ausreichte, dieser hatte eine Kraft von $2,5kg/cm$
+Der Motor funktionierte mäßig während eines Testlaufs in der Werkstatt:
 
-[![](https://github.com/Horkrux8/P5/blob/main/video/thumbnails/tür_testlauf.png)](https://github.com/Horkrux8/P5/blob/main/video/tür_testlauf.mp4)
+[![](https://raw.githubusercontent.com/Horkrux8/P5/main/video/thumbnails/tür_testlauf.png)](https://github.com/Horkrux8/P5/blob/main/video/tür_testlauf.mp4)
 
-Nach dem Fehlschlag während der 2. Konsultationssitzung sind wir auf einen größeren Servo umgestiegen, dieser unterstützt $10kg/cm$
+Allerdings funktionierte dieser nicht während der 2. Konsultationssitzung. Aufgrund diesem Fehlschlag wurde auf einen größeren Servo umgestiegen, dieser unterstützt $10kg/cm$
 
-![](https://github.com/Horkrux8/P5/blob/main/images/servo_big.jpg)
+![](https://raw.githubusercontent.com/Horkrux8/P5/main/images/servo_big.jpg)
 
-Dieser hatte bei weiter mehr Kraft und erfüllte unsere Anforderungen:
+Dieser hatte bei weitem mehr Kraft und erfüllte die Anforderungen:
 
-![](https://github.com/Horkrux8/P5/blob/main/video/mechanismus_loop.gif)
+![](https://raw.githubusercontent.com/Horkrux8/P5/main/video/mechanismus_loop.gif)
 
 
 ### Türbau & Qualitätsprüfung
 
-Der Türbau wurde auf mehrere Tage aufgeteilt, es gab verschieden Probleme, welche wir überkommen mussten, um unser Ziel zu erreichen.  
+Der Türbau wurde auf mehrere Tage aufgeteilt, es gab verschieden Probleme, welche überkommen worden mussten, um unser Ziel zu erreichen.  
  
-Der erste Schritt für den Türbau, war es anhand des schon im Voraus in der Gruppe besprochenen Maßstabs einen generellen Bauplan zu erstellen, von welchem wir ausgehen konnten. Nachdem wir uns auf einen Bauplan von geeinigt haben, konnte die Arbeit anfangen. 
+Der erste Schritt war es anhand des schon im Voraus in der Gruppe besprochenen Maßstabs einen generellen Bauplan zu erstellen, nachdem die Tür konstruiert werden sollte. Nachdem die Gruppe sich auf einen Bauplan geeinigt hatte, konnte die Arbeit anfangen. 
 
-Jedoch brauchten wir zunächst die Materialien, welche wir mit der Hilfe einer Materialliste bei Inga, der Zuständigen für die Materialbeschaffung anfragten. 
+Nach der Organisation der nicht vorhandenen [Materialien](#materialbeschaffung) fehlten noch Räumlichkeiten um eine Tür zu bauen, dabei bot sich das [Hacker Space](https://www.hackerspace-bremen.de/) an, welches viele Materialien und Werkzeuge bietet.
 
-Nun fehlten uns nur noch gewisse Räumlichkeiten um eine Tür zu bauen, dabei haben wir uns für den Hacker Space entschieden, welcher uns viele verschiedene Möglichkeiten, Materialien und Werkzeuge bietet, welche für den Bau einer Tür nützlich sein könnten. 
-
-Nachdem wir nun alle Materialien sowie Räumlichkeiten zur Verfügung hatten, konnten wir mit dem ersten Teil anfangen.  
+Nachdem alle Materialien sowie Räumlichkeiten zur Verfügung standen, konnten der Bau des ersten Teils anfangen.  
 
 #### Türrahmen
 
-Wir haben uns dafür entschieden ein Teil eines Bilderrahmens als unseren Rahmen zu nutzen, an welchem wir dann an die Tür befestigten. 
+Es wurde ein Teil eines Bilderrahmens als Türrahmen genutzt, an welchem die Tür befestigt wurde. 
 
-Dieser Bilderrahmen wurde so modifiziert, dass er auf der unteren Seite offen ist. Um die rauen Kanten an den Sägestellen zu entfernen, nutzten wir Schleifpapier/-maschine.
+Dieser Bilderrahmen wurde so modifiziert, dass er auf der unteren Seite offen ist. Um die rauen Kanten an den Sägestellen zu entfernen, wurden diese abgeschliffen.
 
 <p align="middle">
-  <img src="https://github.com/Horkrux8/P5/blob/main/images/Schleifen_justus.JPG" height="450" />
-  <img src="https://github.com/Horkrux8/P5/blob/main/images/Schleifen_justus2.JPG" width="300" /> 
+  <img src="https://raw.githubusercontent.com/Horkrux8/P5/main/images/Schleifen_justus.JPG" height="450" />
+  <img src="https://raw.githubusercontent.com/Horkrux8/P5/main/images/Schleifen_justus2.JPG" width="300" /> 
 </p>
 
 #### Türfront
 
-Nachdem das Rahmen Gerüst genau ausgemessen wurde, haben wir uns für eine dünne Holzplatte entschiedenen, welche wir als Türfront benutzten. Diese mussten wir zunächst zurechtschneiden. 
+Nachdem das Rahmen Gerüst genau ausgemessen wurde, sollte eine dünne Holzplatte, welche zurechtgeschnitten wurde, als Türfront genutzt werden.
 
-Wir zeichneten zuerst Linien auf die Holzplatte, anhand welcher wir diese Teilten. Die Schnittstellen wurden anhand der Größe des Türrahmens angepasst.
+Die Holzplatte wurde mit Linien versehen und dort geteilt. Die Schnittstellen wurden anhand der Größe des Türrahmens angepasst.
 
-Im Nächsten Schritt spannten wir die Holzplatte mit Hilfe von Schraubstöcken an einen Tisch, damit diese während des Zersägens nicht zu stark vibriert und die Schnittstelle grade blieb.
+Im nächsten Schritt wurde die Holzplatte mit Hilfe von Schraubstöcken an einen Tisch befestigt, damit diese während des Zersägens nicht zu stark vibriert und die Schnittstelle grade bleiben.
 
-![](https://github.com/Horkrux8/P5/blob/main/images/T%C3%BCr_front.JPG)
+![](https://raw.githubusercontent.com/Horkrux8/P5/main/images/T%C3%BCr_front.JPG)
 
-Nun mussten wir nur noch die Schnittstellen glattschleifen, im Gegensatz zum Rahmen nutzen wird dafür nur Schleifpapier, da anderes Werkzeug das dünne Holz beschädigt hätte. 
+Nach dem Teilen wurden die Schnittstellen glatt geschliffen, im Gegensatz zu dem Rahmen wurde hier Schleifpapier genutzt, da anderes Werkzeug das dünne Holz beschädigt hätte. 
 
-Bevor wir die Tür weiterbearbeiteten, zeichneten wir die Umrisse der „Fetten Dame“ auf der Holzplatte ein, hierfür nutzen wir einen Beamer, um eine gute Vorlage zu haben.
+Um die Front etwas ansprechender zu gestalten, wurden dies Umrisse der "Fetten Dame" auf der Holzplatte, mithilfe eines Beamers als Vorlage, gezeichnet.
 
 <a id="zeichnung"></a>
 
 <p align="middle">
-  <img src="https://github.com/Horkrux8/P5/blob/main/images/T%C3%BCr_zeichnen.JPG" height="450" />
-  <img src="https://github.com/Horkrux8/P5/blob/main/images/T%C3%BCr_zeichnen1.JPG" width="300" /> 
+  <img src="https://raw.githubusercontent.com/Horkrux8/P5/main/images/T%C3%BCr_zeichnen.JPG" height="450" />
+  <img src="https://raw.githubusercontent.com/Horkrux8/P5/main/images/T%C3%BCr_zeichnen1.JPG" width="300" /> 
 </p>
 
 
@@ -439,35 +461,35 @@ Bevor wir die Tür weiterbearbeiteten, zeichneten wir die Umrisse der „Fetten 
 Jetzt konnten wir uns drauf konzentrieren, wie die Tür mit dem Rahmen verbunden wird, hierfür nutzen wir normale Türscharniere, wie diese in den Abbildungen zu sehen sind, welche mit Metallstiften die Tür mit dem Rahmen verbinden. 
 
 <p align="middle">
-  <img src="https://github.com/Horkrux8/P5/blob/main/images/Scharniere.JPG" height="450" />
-  <img src="https://github.com/Horkrux8/P5/blob/main/images/Scharniere1.JPG" width="300" /> 
+  <img src="https://raw.githubusercontent.com/Horkrux8/P5/main/images/Scharniere.JPG" height="450" />
+  <img src="https://raw.githubusercontent.com/Horkrux8/P5/main/images/Scharniere1.JPG" width="300" /> 
 </p>
 
 Um die Scharniere mit dem Rahmen zu verbinden, spannten wir den Rahmen mit Schraubstöcken an den Tisch und schraubten die Scharniere per Hand und Elektroschrauber rein.
 
 <p align="middle">
-    <img src="https://github.com/Horkrux8/P5/blob/main/images/Scharniere2.JPG" height="400" />
-    <img src="https://github.com/Horkrux8/P5/blob/main/images/Scharniere3.JPG" height="400" />
+    <img src="https://raw.githubusercontent.com/Horkrux8/P5/main/images/Scharniere2.JPG" height="400" />
+    <img src="https://raw.githubusercontent.com/Horkrux8/P5/main/images/Scharniere3.JPG" height="400" />
 </p>
 
 Nachdem die Scharniere am Rahmen befestigt wurden, musste noch die Zweite Hälfte an der Tür montiert werden, deswegen bauten wir eine Holzstütze an die Türfront, in welchen wir die Scharniere befestigen konnten, ohne das Holz zu beschädigen.
 
 Dafür sägten wir zwei Holzplanken in passende Teile, damit wir diese am Rande der Tür anbringen konnten. 
 
-![](https://github.com/Horkrux8/P5/blob/main/images/Saegen.JPG)
+![](https://raw.githubusercontent.com/Horkrux8/P5/main/images/Saegen.JPG)
 
 Die Holzplanken befestigten wir mithilfe von Holzleim und Schraubstöcken an der Holzplatte.
 
 <p align="middle">
-    <img src="https://github.com/Horkrux8/P5/blob/main/images/Kleben.JPG" height="300" />
-    <img src="https://github.com/Horkrux8/P5/blob/main/images/Kleben1.JPG" height="300" />
+    <img src="https://raw.githubusercontent.com/Horkrux8/P5/main/images/Kleben.JPG" height="300" />
+    <img src="https://raw.githubusercontent.com/Horkrux8/P5/main/images/Kleben1.JPG" height="300" />
 </p>
 
 Nachdem wir die Stütze an der Türfront angebracht haben, konnten wir nun auch die Scharniere befestigen. Dabei mussten wir auf die rotations-Richtung sowie die Position achten. 
 
 Nach der Befestigung der Scharniere konnten wir die Tür mithilfe der Metallstifte einhaken.
 
-![](https://github.com/Horkrux8/P5/blob/main/images/Tag1Final.JPG)
+https://raw.githubusercontent.com/Horkrux8/P5/main/images/Tag1Final.JPG)
 
 #### Türbeine
 
@@ -479,13 +501,13 @@ Der nächste Schritt bestand daraus, zwei große passende Holzplanken zu finden,
 
 In der Abbildung ist die verpackte Tür mit sichtbaren Holzplanken als Beinen dargestellt.
 
-![](https://github.com/Horkrux8/P5/blob/main/images/Tag4Final.JPG)
+![](https://raw.githubusercontent.com/Horkrux8/P5/main/images/Tag4Final.JPG)
 
 <h4 id="gemaelde">Gemälde</h4>
 
 Der letzte Schritt zur Vervollständigung der Tür, war die Fertigstellung des Gemäldes der "Fetten Dame", dies ist die Leistung einer unserer [externen Helfer](#externe-hilfe).
 
-![](https://github.com/Horkrux8/P5/blob/main/video/t%C3%BCr_testlauf1.gif)
+![](https://raw.githubusercontent.com/Horkrux8/P5/main/video/t%C3%BCr_testlauf1.gif)
 
 ### Externe Hilfe
 

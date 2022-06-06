@@ -335,7 +335,7 @@ Anschließend wurden die Mechanismen auf Funktionalität und Kompatibilität in 
 
 Bei dieser Konstruktion wird der Servomotor oberhalb der Tür befestigt, und bewegt nach unten gehend einen Metallrotor um etwa 90 grad. Der Rotor ist durch eine Metallschiene oben an der Tür befestigt. 
 
-![](https://raw.githubusercontent.com/Horkrux8/P5/main/images/Ein-Schienen_Mechanismus.png)
+<p align="middle"><img src="https://raw.githubusercontent.com/Horkrux8/P5/main/images/Ein-Schienen_Mechanismus.png" width="500" /></p>
 
 Dies hat den Vorteil das es im Vergleich zum [Zwei-Schienen Mechanismus](#zwei-schienen-mechanismus) simple zum Konstruieren ist. 
 
@@ -343,7 +343,7 @@ Dies hat den Vorteil das es im Vergleich zum [Zwei-Schienen Mechanismus](#zwei-s
 
 Der Zwei-Schienen Mechanismus übersetzt eine Drehung von 180 grad in eine Öffnung von 90 grad.
 
-![](https://raw.githubusercontent.com/Horkrux8/P5/main/images/Zwei-Schienen_Mechanismus.jpg)
+<p align="middle"><img src="https://raw.githubusercontent.com/Horkrux8/P5/main/images/Zwei-Schienen_Mechanismus.jpg" width="500" /></p>
 
 Dies bringt den Vorteil dass der Motor mit Doppelter Kraft agieren kann, ist aber wesentlich komplexer im Bau.
 
@@ -358,11 +358,10 @@ Da ein Mikrocontroller zur Ansteuerung des Motors sowieso nötig war,  (mehr in 
 stand fest das ein separates Gerät zur Sprach- Erkennung/Ausgabe genutzt wird.
 Schlussendlich wurde ein Programm zur Kommunikation zwischen Computer und Mikrocontroller benötigt.
 
-```mermaid
-flowchart LR
+<div align="middle" class="mermaid">flowchart LR
     servo(Servomotor)
-    Computer<-->|USB|Mikrocontroller-->servo
-```
+    Computer&lt;--&gt;|USB|Mikrocontroller--&gt;servo
+</div>
 
 Das Vorwissen für eine solche Kommunikationsbrücke hatte ich bereits seit einer Wetterstation-Klausurleistung.
 
@@ -406,7 +405,7 @@ Der Motor funktionierte mäßig während eines Testlaufs in der Werkstatt:
 
 Allerdings funktionierte dieser nicht während der 2. Konsultationssitzung. Aufgrund diesem Fehlschlag wurde auf einen größeren Servo umgestiegen, dieser unterstützt $10kg/cm$
 
-<p align="middle"><img src=https://raw.githubusercontent.com/Horkrux8/P5/main/images/servo_big.jpg height="200" /></p>
+<p align="middle"><img src=https://raw.githubusercontent.com/Horkrux8/P5/main/images/servo_big.jpg height="300" /></p>
 
 Dieser hatte bei weitem mehr Kraft und erfüllte die Anforderungen:
 

@@ -358,10 +358,11 @@ Da ein Mikrocontroller zur Ansteuerung des Motors sowieso nötig war,  (mehr in 
 stand fest das ein separates Gerät zur Sprach- Erkennung/Ausgabe genutzt wird.
 Schlussendlich wurde ein Programm zur Kommunikation zwischen Computer und Mikrocontroller benötigt.
 
-<div align="middle" class="mermaid">flowchart LR
-    servo(Servomotor)
-    Computer&lt;--&gt;|USB|Mikrocontroller--&gt;servo
-</div>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Horkrux8/P5/main/images/flowchart_dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Horkrux8/P5/main/images/flowchart_light.png">
+  <img alt="Flowchart." src="https://raw.githubusercontent.com/Horkrux8/P5/main/images/flowchart_light.png">
+</picture>
 
 Das Vorwissen für eine solche Kommunikationsbrücke hatte ich bereits seit einer Wetterstation-Klausurleistung.
 

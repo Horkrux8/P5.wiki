@@ -406,7 +406,7 @@ Der Motor funktionierte mäßig während eines Testlaufs in der Werkstatt:
 
 Allerdings funktionierte dieser nicht während der 2. Konsultationssitzung. Aufgrund diesem Fehlschlag wurde auf einen größeren Servo umgestiegen, dieser unterstützt $10kg/cm$
 
-![](https://raw.githubusercontent.com/Horkrux8/P5/main/images/servo_big.jpg)
+<p align="middle"><img src=https://raw.githubusercontent.com/Horkrux8/P5/main/images/servo_big.jpg height="200" /></p>
 
 Dieser hatte bei weitem mehr Kraft und erfüllte die Anforderungen:
 
@@ -442,7 +442,10 @@ Die Holzplatte wurde mit Linien versehen und dort geteilt. Die Schnittstellen wu
 
 Im nächsten Schritt wurde die Holzplatte mit Hilfe von Schraubstöcken an einen Tisch befestigt, damit diese während des Zersägens nicht zu stark vibriert und die Schnittstelle grade bleiben.
 
-![](https://raw.githubusercontent.com/Horkrux8/P5/main/images/T%C3%BCr_front.JPG)
+<p align="middle">
+<img src="https://raw.githubusercontent.com/Horkrux8/P5/main/images/T%C3%BCr_front1.JPG" height="450" />
+<img src="https://raw.githubusercontent.com/Horkrux8/P5/main/images/T%C3%BCr_front.JPG" height="450" />
+</p>
 
 Nach dem Teilen wurden die Schnittstellen glatt geschliffen, im Gegensatz zu dem Rahmen wurde hier Schleifpapier genutzt, da anderes Werkzeug das dünne Holz beschädigt hätte. 
 
@@ -458,38 +461,38 @@ Um die Front etwas ansprechender zu gestalten, wurden dies Umrisse der "Fetten D
 
 #### Scharniere
 
-Jetzt konnten wir uns drauf konzentrieren, wie die Tür mit dem Rahmen verbunden wird, hierfür nutzen wir normale Türscharniere, wie diese in den Abbildungen zu sehen sind, welche mit Metallstiften die Tür mit dem Rahmen verbinden. 
+Nach der Fertigstellung der Teile, wurden Türscharniere genutzt, welche mit Metallstiften die Front und den Rahmen verbinden. 
 
 <p align="middle">
   <img src="https://raw.githubusercontent.com/Horkrux8/P5/main/images/Scharniere.JPG" height="450" />
   <img src="https://raw.githubusercontent.com/Horkrux8/P5/main/images/Scharniere1.JPG" width="300" /> 
 </p>
 
-Um die Scharniere mit dem Rahmen zu verbinden, spannten wir den Rahmen mit Schraubstöcken an den Tisch und schraubten die Scharniere per Hand und Elektroschrauber rein.
+Um die Scharniere mit dem Rahmen zu verbinden, wurde der Rahmen mit Schraubstöcken an dem Tisch befestigt und die Scharniere per Hand und Elektroschrauber eingeschraubt.
 
 <p align="middle">
     <img src="https://raw.githubusercontent.com/Horkrux8/P5/main/images/Scharniere2.JPG" height="400" />
     <img src="https://raw.githubusercontent.com/Horkrux8/P5/main/images/Scharniere3.JPG" height="400" />
 </p>
 
-Nachdem die Scharniere am Rahmen befestigt wurden, musste noch die Zweite Hälfte an der Tür montiert werden, deswegen bauten wir eine Holzstütze an die Türfront, in welchen wir die Scharniere befestigen konnten, ohne das Holz zu beschädigen.
+Nachdem die Scharniere am Rahmen befestigt wurden, musste noch die Zweite Hälfte an der Tür montiert werden, dafür wurde eine Holzstütze an die Türfront gebaut, in welcher die Scharniere befestigt werden konnten, ohne das Holz zu beschädigen.
 
-Dafür sägten wir zwei Holzplanken in passende Teile, damit wir diese am Rande der Tür anbringen konnten. 
+Dafür wurden zwei Holzplanken in passende Teile gesägt, damit diese am Rande der Tür angeklebt werden konnten. 
 
-![](https://raw.githubusercontent.com/Horkrux8/P5/main/images/Saegen.JPG)
+<p align="middle"><img src="https://raw.githubusercontent.com/Horkrux8/P5/main/images/Saegen.JPG" height="670" /></p>
 
-Die Holzplanken befestigten wir mithilfe von Holzleim und Schraubstöcken an der Holzplatte.
+Die Holzplanken wurden mithilfe von Holzleim und Schraubstöcken an der Holzplatte befestigt.
 
 <p align="middle">
     <img src="https://raw.githubusercontent.com/Horkrux8/P5/main/images/Kleben.JPG" height="300" />
     <img src="https://raw.githubusercontent.com/Horkrux8/P5/main/images/Kleben1.JPG" height="300" />
 </p>
 
-Nachdem wir die Stütze an der Türfront angebracht haben, konnten wir nun auch die Scharniere befestigen. Dabei mussten wir auf die rotations-Richtung sowie die Position achten. 
+Nachdem die Stütze an der Türfront angebracht wurde, konnten auch die Scharniere befestigt werden. Dabei mussten auf die rotations-Richtung, sowie die Position geachtet werden. 
 
-Nach der Befestigung der Scharniere konnten wir die Tür mithilfe der Metallstifte einhaken.
+Nach der Befestigung der Scharniere konnte die Tür mithilfe der Metallstifte eingehakt werden.
 
-https://raw.githubusercontent.com/Horkrux8/P5/main/images/Tag1Final.JPG)
+![](https://raw.githubusercontent.com/Horkrux8/P5/main/images/Tag1Final.JPG)
 
 #### Türbeine
 

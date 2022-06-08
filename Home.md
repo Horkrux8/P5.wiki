@@ -304,6 +304,35 @@ Serial.println(ClientKey);
 
 ### Organisation
 
+#### Rollenverteilung
+
+Die Rollen- und Verantwortungsbereiche wurden in den Projektmanagement-Tagen verteilt, mache Bereiche wurden getauscht.
+
+##### Aufgabenverteilung
+
+Inga:
+- Materialbeschaffung
+- Zeitmanagement
+- Team-Organisierung/Kommunikation
+
+Justus:
+- Entwicklung Öffnungsmechanismus
+- Bau des Öffnungsmechanismus
+- Bau der Tür
+
+Lennart:
+- Software für Mikrocontroller (Servo)
+- Software für Host (Spracherkennung/Ausgabe)
+- Externe-Organisierung/Kommunikation
+- Bündeln/Überarbeitung der Dokumentation/Reflexion
+
+Andis:
+- Sammlung von Dokumenten/Formalien
+- Dokumentation des Arbeitsprozesses
+- Bau der Tür
+
+Die jeweilige Dokumentation/Reflexion ist auch von der Zuständigen Person verfasst worden.
+
 #### Zeitmanagement
 
 Das Zeitmanagement im Verlaufe des Projekts funktionierte gut. 

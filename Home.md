@@ -18,16 +18,11 @@ Von den folgenden Versionen wird abgeraten, aufgrund vielen mangelnden Funktione
 - Fehlerhafte Formatierung
 Diese Version wird als Abgabe in einer Mappe vorliegen.
 
-2. README.html
+2. README.pdf
 - Einige Fehlerhafte Links
 - Kein Inhaltsverzeichnis (bei falscher Software)
+- Fehlende Medien
 Diese Datei liegt im abgegeben Zip-Archiv/READMEs vor.
-
-3. README.docx
-- Fehlerhafte Formatierung
-- Kein Inhaltsverzeichnis
-- Fehlerhafte Codeblöcke
-Diese Datei liegt im abgegebenen Zip-Archiv/READMEs vor.
 
 Die Dokumentation / Reflexion ist aufgeteilt in mehrere Kategorien, welche zuerst alle Dokumentiert werden (Status zur Abgabe) und später reflektiert werden (Verlauf der Bearbeitung).
 
